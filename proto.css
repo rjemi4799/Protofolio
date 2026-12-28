@@ -1708,11 +1708,9 @@ html[dir="rtl"] .email-link {
         display: none;
     }
 
-    /* .about-scribble {
-        top: 67px;
-        right: 22px;
-        font-size: 45px;
-    } */
+    .about-scribble {
+        display: none;
+    }
 
     .about-lead {
         font-size: 17px;
