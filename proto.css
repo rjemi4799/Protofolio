@@ -1645,6 +1645,10 @@ html[dir="rtl"] .email-link {
         left: 16px;
     }
 
+    .art-arrow {
+        display: none;
+    }
+
     .art-title {
         top: 43px;
         left: 7%;
