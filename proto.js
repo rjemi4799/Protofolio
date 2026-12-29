@@ -24,6 +24,7 @@ const arabic = {
     navHome: "الرئيسية",
     navWork: "أعمالي",
     navAbout: "نبذة عني",
+    navTestimonials: "التقييمات",
     nightMode: "ليلي",
     dayMode: "نهاري",
     switchToNightMode: "التبديل إلى الوضع الليلي",
@@ -81,6 +82,21 @@ const arabic = {
     degreeTitle: "بكالوريوس في العلوم الزراعية",
     universityName: "جامعة بنها",
     resumeNote: "أضف خبراتك وإنجازاتك الفعلية هنا.",
+    reviewTitle: "أضف تقييمًا",
+    reviewSubtitle: "محمد مدحت شلبي · معرض الأعمال",
+    reviewRating: "كيف تقييم تجربتك؟",
+    reviewNameLabel: "اسمك",
+    reviewNamePlaceholder: "زائر",
+    reviewCommentLabel: "تعليقك",
+    reviewCommentPlaceholder: "شاركنا رأيك...",
+    reviewSubmit: "نشر التقييم",
+    reviewJustNow: "الآن",
+    reviewChooseRating: "اختر عدد النجوم أولًا.",
+    reviewPosted: "تم نشر تقييمك.",
+    reviewHelpful: "مفيد",
+    reviewEdit: "تعديل",
+    reviewRemove: "إزالة",
+    reviewRemoved: "تمت إزالة التقييم.",
     contactEyebrow: "خطوتك القادمة تبدأ هنا",
     contactTitle: "لنصنع<br>شيئًا <span class=\"serif-accent\">يستحق.</span>",
     contactDescription: "هل لديك فكرة مشروع؟ أخبرني عنها. يسعدني التعرف إلى أشخاص ملهمين والاستماع إلى أفكار ومشاريع جديدة.",
@@ -287,4 +303,106 @@ contactForm.addEventListener("submit", (event) => {
         : "Opening your email app with your message…";
     window.location.href = `mailto:rjemi4799@gmail.com?subject=${subject}&body=${body}`;
     contactForm.reset();
+});
+
+const reviewForm = document.querySelector("#review-form");
+const starButtons = Array.from(document.querySelectorAll(".star-button"));
+const reviewFeedback = document.querySelector("#review-feedback");
+const publishedReview = document.querySelector("#published-review");
+const reviewRemove = document.querySelector("#review-remove");
+const reviewEdit = document.querySelector("#review-edit");
+const reviewHelpful = document.querySelector("#review-helpful");
+const reviewSubmit = reviewForm.querySelector(".review-submit");
+let selectedRating = 0;
+
+function updateStarSelection(rating) {
+    selectedRating = rating;
+    starButtons.forEach((button) => {
+        const isActive = Number(button.dataset.rating) <= rating;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-checked", Number(button.dataset.rating) === rating ? "true" : "false");
+    });
+}
+
+function showPublishedReview(review) {
+    const name = review.name || (currentLanguage === "ar" ? "زائر" : "Visitor");
+    document.querySelector("#published-name").textContent = name;
+    document.querySelector("#published-avatar").textContent = name.charAt(0).toUpperCase();
+    document.querySelector("#published-comment").textContent = review.comment;
+    document.querySelector("#published-stars").textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+    document.querySelector("#published-stars").setAttribute("aria-label", `${review.rating} out of 5 stars`);
+    publishedReview.hidden = false;
+}
+
+starButtons.forEach((button) => {
+    button.addEventListener("click", () => updateStarSelection(Number(button.dataset.rating)));
+});
+
+const savedReview = localStorage.getItem("portfolio-review");
+if (savedReview) {
+    try {
+        const review = JSON.parse(savedReview);
+        if (review.rating && review.comment) showPublishedReview(review);
+    } catch {
+        localStorage.removeItem("portfolio-review");
+    }
+}
+
+reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!selectedRating) {
+        reviewFeedback.textContent = currentLanguage === "ar"
+            ? arabic.reviewChooseRating
+            : "Choose a rating first.";
+        starButtons[0].focus();
+        return;
+    }
+
+    if (!reviewForm.reportValidity()) return;
+
+    const formData = new FormData(reviewForm);
+    const review = {
+        rating: selectedRating,
+        name: formData.get("name").toString().trim(),
+        comment: formData.get("comment").toString().trim()
+    };
+
+    localStorage.setItem("portfolio-review", JSON.stringify(review));
+    showPublishedReview(review);
+    reviewFeedback.textContent = currentLanguage === "ar"
+        ? arabic.reviewPosted
+        : "Your review has been posted.";
+    reviewSubmit.textContent = currentLanguage === "ar"
+        ? arabic.reviewSubmit
+        : "Post review";
+});
+
+reviewRemove.addEventListener("click", () => {
+    localStorage.removeItem("portfolio-review");
+    publishedReview.hidden = true;
+    reviewForm.reset();
+    updateStarSelection(0);
+    reviewSubmit.textContent = currentLanguage === "ar"
+        ? arabic.reviewSubmit
+        : "Post review";
+    reviewFeedback.textContent = currentLanguage === "ar"
+        ? arabic.reviewRemoved
+        : "Your review has been removed.";
+});
+
+reviewEdit.addEventListener("click", () => {
+    const savedReview = JSON.parse(localStorage.getItem("portfolio-review") || "{}");
+    document.querySelector("#review-name").value = savedReview.name || "";
+    document.querySelector("#review-comment").value = savedReview.comment || "";
+    updateStarSelection(savedReview.rating || 0);
+    reviewSubmit.textContent = currentLanguage === "ar"
+        ? "تحديث التقييم"
+        : "Update review";
+    document.querySelector("#review-comment").focus();
+});
+
+reviewHelpful.addEventListener("click", () => {
+    const isMarked = reviewHelpful.classList.toggle("is-marked");
+    reviewHelpful.querySelector("span:first-child").textContent = isMarked ? "♥" : "♡";
+    reviewHelpful.setAttribute("aria-pressed", String(isMarked));
 });

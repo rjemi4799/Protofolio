@@ -37,7 +37,7 @@
                 <a class="nav-link active" href="#home" data-i18n="navHome">Home</a>
                 <a class="nav-link" href="#work" data-i18n="navWork">Work</a>
                 <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
-                <!-- <a class="nav-link" href="#testimonials">Testimonials</a> -->
+                <a class="nav-link" href="#testimonials" data-i18n="navTestimonials">Testimonials</a>
 
                 <button class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">
                     <span class="theme-toggle-icon" aria-hidden="true">☾</span>
@@ -275,7 +275,7 @@
         </section>
 
 
-         <!-- <section class="testimonial-section section-pad" id="testimonials" aria-labelledby="testimonial-title">
+         <section class="testimonial-section section-pad" id="testimonials" aria-labelledby="testimonial-title">
             <div class="shell testimonial-inner">
                 <p class="eyebrow">KIND WORDS, REAL PEOPLE</p>
 
@@ -285,25 +285,63 @@
                     <span class="serif-accent">who you make it with.</span>
                 </h2>
 
-                <div class="quote-card">
-                    <span class="quote-mark" aria-hidden="true">“</span>
-                    <blockquote>Replace this with a real testimonial from a client, colleague, or collaborator. A specific detail makes a kind word even more meaningful.</blockquote>
-
-                    <div class="quote-author">
-                        <span class="author-avatar">+</span>
-                        <span>
-                            <strong>Your collaborator's name</strong>
-                            <small>Their role · Company</small>
-                        </span>
+                <div class="review-card">
+                    <div class="review-card-header">
+                        <div class="review-app-mark" aria-hidden="true">M</div>
+                        <div>
+                            <strong data-i18n="reviewTitle">Leave a review</strong>
+                            <small data-i18n="reviewSubtitle">Mohammed Midhet Shalabi · Portfolio</small>
+                        </div>
                     </div>
 
-                    <span class="quote-count">A NOTE FROM SOMEONE YOU'VE WORKED WITH</span>
+                    <form class="review-form" id="review-form">
+                        <fieldset class="star-fieldset">
+                            <legend data-i18n="reviewRating">How would you rate the experience?</legend>
+                            <div class="star-rating" role="radiogroup" aria-label="Rating">
+                                <button type="button" class="star-button" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+                                <button type="button" class="star-button" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+                                <button type="button" class="star-button" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+                                <button type="button" class="star-button" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+                                <button type="button" class="star-button" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+                            </div>
+                        </fieldset>
+
+                        <div class="review-fields">
+                            <input id="review-name" name="name" type="text" maxlength="40" placeholder="Visitor" aria-label="Your name" data-i18n-placeholder="reviewNamePlaceholder" data-i18n-aria-label="reviewNameLabel" autocomplete="name">
+                            <textarea id="review-comment" name="comment" rows="3" maxlength="300" placeholder="Share a few words..." aria-label="Your comment" data-i18n-placeholder="reviewCommentPlaceholder" data-i18n-aria-label="reviewCommentLabel" required></textarea>
+                        </div>
+
+                        <button class="review-submit" type="submit" data-i18n="reviewSubmit">Post review</button>
+                        <p class="review-feedback" id="review-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div class="published-review-card" id="published-review" hidden>
+                    <div class="published-review">
+                        <div class="published-review-header">
+                            <span class="author-avatar" id="published-avatar">V</span>
+                            <div>
+                                <strong id="published-name">Visitor</strong>
+                                <div class="published-stars" id="published-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                            </div>
+                            <small data-i18n="reviewJustNow">Just now</small>
+                        </div>
+                        <p id="published-comment"></p>
+                        <div class="published-review-actions">
+                            <button type="button" class="review-helpful" id="review-helpful" aria-label="Mark as helpful">
+                                <span aria-hidden="true">♡</span>
+                                <span data-i18n="reviewHelpful">Helpful</span>
+                            </button>
+                            <button type="button" class="review-edit" id="review-edit" data-i18n="reviewEdit">Edit</button>
+                            <button type="button" class="review-remove" id="review-remove" data-i18n="reviewRemove">Remove</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <span class="testimonial-sparkle sparkle-one" aria-hidden="true">✳</span>
             <span class="testimonial-sparkle sparkle-two" aria-hidden="true">✳</span>
-        </section> -->
+        </section>
 
 
         <section class="contact-section section-pad" id="contact" aria-labelledby="contact-title">
