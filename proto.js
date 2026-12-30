@@ -82,6 +82,8 @@ const arabic = {
     degreeTitle: "بكالوريوس في العلوم الزراعية",
     universityName: "جامعة بنها",
     resumeNote: "أضف خبراتك وإنجازاتك الفعلية هنا.",
+    testimonialEyebrow: "كلمات طيبة، أشخاص حقيقيون",
+    testimonialTitle: "أفضل ما في الأمر هو<br><span class=\"serif-accent\">من تصنع معه المشروع.</span>",
     reviewTitle: "أضف تقييمًا",
     reviewSubtitle: "محمد مدحت شلبي · معرض الأعمال",
     reviewRating: "كيف تقييم تجربتك؟",
